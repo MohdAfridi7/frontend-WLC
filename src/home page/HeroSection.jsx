@@ -156,7 +156,7 @@ export default function HeroSection() {
             className="fadeUp text-[2.4rem] font-medium leading-[1.03] tracking-tight text-neutral-900 sm:text-5xl md:text-6xl lg:text-[5.5rem]"
             style={{ fontFamily: "'Playfair Display', serif", animationDelay: "0.25s" }}
           >
-            A Global <br />
+            Aa Global <br />
             Dialogue <span className="text-neutral-400">for a</span> <br />
             <em className="italic font-light shimmerText">Better Future.</em>
           </h1>
