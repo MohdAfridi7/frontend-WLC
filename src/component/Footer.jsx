@@ -288,12 +288,7 @@ const Footer = () => {
             © 2025 World Leaders Consortium · All Rights Reserved.
           </p>
 
-          <p className="text-[12px] uppercase tracking-[0.25em] text-white/70">
-            Managed by{" "}
-            <span className="font-semibold text-white">
-              Rumarix Consortium Foundation
-            </span>
-          </p>
+       
 
           <button
             onClick={scrollTop}
