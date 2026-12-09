@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ReorderButtons from "../../component/ReorderButtons";
+import { reorderItems, moveInList } from "../../api/reorderRoutes";
 import {
   Plus,
   Pencil,
@@ -139,6 +141,19 @@ export default function SummitPage() {
     fetchSummits();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleMove = async (id, to) => {
+    const next = moveInList(summits, id, to);
+    if (!next) return;
+    const prev = summits;
+    setSummits(next);
+    try {
+      await reorderItems("/api/summits", next.map((x) => x._id));
+    } catch (err) {
+      setSummits(prev);
+      toast.error("Could not save the new order. Please try again.");
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -304,6 +319,9 @@ export default function SummitPage() {
                 isDeleting={deletingId === s._id}
                 onEdit={() => openEditModal(s)}
                 onDelete={() => setConfirmTarget(s)}
+                onMove={(to) => handleMove(s._id, to)}
+                isFirst={summits[0]?._id === s._id}
+                isLast={summits[summits.length - 1]?._id === s._id}
               />
             ))}
         </div>
@@ -436,7 +454,7 @@ export default function SummitPage() {
   );
 }
 
-function SummitCard({ summit, isDeleting, onEdit, onDelete }) {
+function SummitCard({ summit, isDeleting, onEdit, onDelete, onMove, isFirst, isLast }) {
   const [expanded, setExpanded] = useState(false);
 
   const plainDescription = summit.description
@@ -483,6 +501,7 @@ function SummitCard({ summit, isDeleting, onEdit, onDelete }) {
               : "opacity-0 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100"
           }`}
         >
+          <ReorderButtons onMove={onMove} isFirst={isFirst} isLast={isLast} />
           <button
             onClick={onEdit}
             className="rounded-xl bg-white/95 p-2 text-slate-700 shadow-lg backdrop-blur hover:text-indigo-600"

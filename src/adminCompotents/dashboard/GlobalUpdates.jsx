@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ReorderButtons from "../../component/ReorderButtons";
+import { reorderItems, moveInList } from "../../api/reorderRoutes";
 import {
   Play,
   X,
@@ -167,6 +169,19 @@ export default function GlobalUpdates() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleMove = async (id, to) => {
+    const next = moveInList(videos, id, to);
+    if (!next) return;
+    const prev = videos;
+    setVideos(next);
+    try {
+      await reorderItems("/api/videos", next.map((x) => x._id));
+    } catch (err) {
+      setVideos(prev);
+      toast.error("Could not save the new order. Please try again.");
+    }
+  };
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return videos;
@@ -321,6 +336,9 @@ export default function GlobalUpdates() {
                 onPlay={() => setActiveVideo(v)}
                 onEdit={() => openEditModal(v)}
                 onDelete={() => setConfirmTarget(v)}
+                onMove={(to) => handleMove(v._id, to)}
+                isFirst={videos[0]?._id === v._id}
+                isLast={videos[videos.length - 1]?._id === v._id}
               />
             ))}
         </div>
@@ -489,7 +507,7 @@ export default function GlobalUpdates() {
 }
 
 /* ===== CARD — kept identical to the design you sent ===== */
-function UpdateCard({ video, index, isExpanded, isDeleting, onExpand, onPlay, onEdit, onDelete }) {
+function UpdateCard({ video, index, isExpanded, isDeleting, onExpand, onPlay, onEdit, onDelete, onMove, isFirst, isLast }) {
   const youtubeId = extractYoutubeId(video.youtubeLink);
   const plainContent = video.content ? stripHtml(video.content) : "";
   const hasMore = plainContent.length > 0;
@@ -574,6 +592,7 @@ function UpdateCard({ video, index, isExpanded, isDeleting, onExpand, onPlay, on
             : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
         }`}
       >
+        <ReorderButtons onMove={onMove} isFirst={isFirst} isLast={isLast} />
         <button
           type="button"
           title="Edit"

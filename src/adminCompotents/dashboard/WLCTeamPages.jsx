@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ReorderButtons from "../../component/ReorderButtons";
+import { reorderItems, moveInList } from "../../api/reorderRoutes";
 import {
   MapPin,
   Quote,
@@ -74,6 +76,19 @@ export default function TeamPage() {
     fetchMembers();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleMove = async (id, to) => {
+    const next = moveInList(members, id, to);
+    if (!next) return;
+    const prev = members;
+    setMembers(next);
+    try {
+      await reorderItems("/api/wlc-team", next.map((x) => x._id));
+    } catch (err) {
+      setMembers(prev);
+      toast.error("Could not save the new order. Please try again.");
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -254,6 +269,9 @@ export default function TeamPage() {
                 isDeleting={deletingId === m._id}
                 onEdit={() => openEditModal(m)}
                 onDelete={() => setConfirmTarget(m)}
+                onMove={(to) => handleMove(m._id, to)}
+                isFirst={members[0]?._id === m._id}
+                isLast={members[members.length - 1]?._id === m._id}
               />
             ))}
         </div>
@@ -417,7 +435,7 @@ export default function TeamPage() {
   );
 }
 
-function MemberCard({ member, isDeleting, onEdit, onDelete }) {
+function MemberCard({ member, isDeleting, onEdit, onDelete, onMove, isFirst, isLast }) {
   const firstName = (member.name || "").split(" ")[0] || "";
   const restBio = member.description ? member.description.replace(firstName, "").trim() : "";
 
@@ -479,6 +497,7 @@ function MemberCard({ member, isDeleting, onEdit, onDelete }) {
               : "opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto"
           }`}
         >
+          <ReorderButtons onMove={onMove} isFirst={isFirst} isLast={isLast} />
           <button
             type="button"
             title="Edit"

@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ReorderButtons from "../../component/ReorderButtons";
+import { reorderItems, moveInList } from "../../api/reorderRoutes";
 import {
   Plus,
   Pencil,
@@ -138,6 +140,19 @@ export default function GfetscPage() {
     fetchItems();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleMove = async (id, to) => {
+    const next = moveInList(items, id, to);
+    if (!next) return;
+    const prev = items;
+    setItems(next);
+    try {
+      await reorderItems("/api/gfetsc", next.map((x) => x._id));
+    } catch (err) {
+      setItems(prev);
+      toast.error("Could not save the new order. Please try again.");
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -301,6 +316,9 @@ export default function GfetscPage() {
                 isDeleting={deletingId === s._id}
                 onEdit={() => openEditModal(s)}
                 onDelete={() => setConfirmTarget(s)}
+                onMove={(to) => handleMove(s._id, to)}
+                isFirst={items[0]?._id === s._id}
+                isLast={items[items.length - 1]?._id === s._id}
               />
             ))}
         </div>
@@ -417,7 +435,7 @@ export default function GfetscPage() {
   );
 }
 
-function GfetscCard({ item, isDeleting, onEdit, onDelete }) {
+function GfetscCard({ item, isDeleting, onEdit, onDelete, onMove, isFirst, isLast }) {
   const [expanded, setExpanded] = useState(false);
 
   const plainDescription = item.description
@@ -464,6 +482,7 @@ function GfetscCard({ item, isDeleting, onEdit, onDelete }) {
               : "opacity-0 translate-y-2 group-hover:translate-y-0 group-hover:opacity-100"
           }`}
         >
+          <ReorderButtons onMove={onMove} isFirst={isFirst} isLast={isLast} />
           <button
             onClick={onEdit}
             className="rounded-xl bg-white/95 p-2 text-slate-700 shadow-lg backdrop-blur hover:text-indigo-600"

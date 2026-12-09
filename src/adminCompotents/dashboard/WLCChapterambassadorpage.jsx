@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ReorderButtons from "../../component/ReorderButtons";
+import { reorderItems, moveInList } from "../../api/reorderRoutes";
 import {
   Quote,
   MapPin,
@@ -74,6 +76,19 @@ export default function ChapterAmbassadorPage() {
     fetchAmbassadors();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleMove = async (id, to) => {
+    const next = moveInList(ambassadors, id, to);
+    if (!next) return;
+    const prev = ambassadors;
+    setAmbassadors(next);
+    try {
+      await reorderItems("/api/wlc-chapter-ambassador", next.map((x) => x._id));
+    } catch (err) {
+      setAmbassadors(prev);
+      toast.error("Could not save the new order. Please try again.");
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -258,6 +273,9 @@ export default function ChapterAmbassadorPage() {
                 isDeleting={deletingId === amb._id}
                 onEdit={() => openEditModal(amb)}
                 onDelete={() => setConfirmTarget(amb)}
+                onMove={(to) => handleMove(amb._id, to)}
+                isFirst={ambassadors[0]?._id === amb._id}
+                isLast={ambassadors[ambassadors.length - 1]?._id === amb._id}
               />
             ))}
         </div>
@@ -422,7 +440,7 @@ export default function ChapterAmbassadorPage() {
 }
 
 // Compact version of the bracket-frame / flag-badge / quote design, sized for an admin grid card
-function MemberCard({ member, isDeleting, onEdit, onDelete }) {
+function MemberCard({ member, isDeleting, onEdit, onDelete, onMove, isFirst, isLast }) {
   return (
     <div
       className={`group relative rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${
@@ -451,6 +469,7 @@ function MemberCard({ member, isDeleting, onEdit, onDelete }) {
 
           {/* Edit / Delete actions */}
           <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-0 transition group-hover:opacity-100">
+            <ReorderButtons onMove={onMove} isFirst={isFirst} isLast={isLast} />
             <button
               title="Edit"
               onClick={onEdit}
