@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import img from '../../public/image/blog-5.webp'
+import secondImg from "../../public/image/wlc-leadership-meeting.jpeg";
 
 
 const AboutWLC = () => {
@@ -83,8 +84,10 @@ const AboutWLC = () => {
           style={{
             backgroundImage: "radial-gradient(#4b67e8 1px, transparent 1px)",
             backgroundSize: "22px 22px",
-            maskImage: "radial-gradient(ellipse 60% 55% at 12% 85%, black 0%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 55% at 12% 85%, black 0%, transparent 70%)",
+            maskImage:
+              "radial-gradient(ellipse 60% 55% at 12% 85%, black 0%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 60% 55% at 12% 85%, black 0%, transparent 70%)",
           }}
         />
 
@@ -96,8 +99,22 @@ const AboutWLC = () => {
         >
           <circle cx="250" cy="250" r="230" stroke="#0a0e28" strokeWidth="1" />
           <circle cx="250" cy="250" r="150" stroke="#0a0e28" strokeWidth="1" />
-          <ellipse cx="250" cy="250" rx="230" ry="90" stroke="#4b67e8" strokeWidth="1" />
-          <ellipse cx="250" cy="250" rx="90" ry="230" stroke="#4b67e8" strokeWidth="1" />
+          <ellipse
+            cx="250"
+            cy="250"
+            rx="230"
+            ry="90"
+            stroke="#4b67e8"
+            strokeWidth="1"
+          />
+          <ellipse
+            cx="250"
+            cy="250"
+            rx="90"
+            ry="230"
+            stroke="#4b67e8"
+            strokeWidth="1"
+          />
         </svg>
 
         <div className="absolute left-0 top-0 h-[280px] w-[280px] rounded-full bg-blue-200/25 blur-[110px]" />
@@ -108,14 +125,14 @@ const AboutWLC = () => {
           aria-hidden="true"
           className="absolute -left-1/4 top-0 h-full w-[140%] opacity-[0.05]"
           style={{
-            background: "linear-gradient(115deg, transparent 42%, #4b67e8 48%, #4b67e8 50%, transparent 56%)",
+            background:
+              "linear-gradient(115deg, transparent 42%, #4b67e8 48%, #4b67e8 50%, transparent 56%)",
           }}
         />
       </div>
 
       <div className="relative max-w-8xl md:mr-38 mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-y-14">
-
           {/* ── Left: vertical masthead spine ── */}
           <div className="hidden lg:flex lg:col-span-1 justify-start wlc-fade-in">
             <div className="wlc-spine wlc-sans text-[10px] tracking-[0.5em] uppercase text-[#0a0e28]/40 py-2">
@@ -142,7 +159,9 @@ const AboutWLC = () => {
             </h2>
 
             <div className="flex items-baseline gap-6 mb-8 sm:mb-10 wlc-fade-up wlc-d3">
-              <span className="wlc-headline italic text-[#4b67e8] text-5xl sm:text-6xl leading-none">W</span>
+              <span className="wlc-headline italic text-[#4b67e8] text-5xl sm:text-6xl leading-none">
+                W
+              </span>
               <span className="wlc-sans text-[#0a0e28] text-sm md:text-base font-medium tracking-wide">
                 About the World Leaders Consortium (WLC)
               </span>
@@ -160,7 +179,15 @@ const AboutWLC = () => {
               <Link to="/become-member" className="inline-flex">
                 <button className="wlc-cta-secondary inline-flex items-center gap-3 wlc-sans bg-[#0a0e28] hover:bg-[#4b67e8] text-white px-8 sm:px-9 py-3.5 sm:py-4 text-[10px] sm:text-[11px] tracking-[0.35em] sm:tracking-[0.4em] uppercase font-medium transition-colors duration-300">
                   Join WLC
-                  <svg className="wlc-arrow" width="18" height="8" viewBox="0 0 18 8" fill="none" stroke="currentColor" strokeWidth="1">
+                  <svg
+                    className="wlc-arrow"
+                    width="18"
+                    height="8"
+                    viewBox="0 0 18 8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                  >
                     <path d="M0 4h14M11 1l3 3-3 3" />
                   </svg>
                 </button>
@@ -175,29 +202,65 @@ const AboutWLC = () => {
           </div>
 
           {/* ── Right: full-bleed image with seal badge ── */}
-          <div className="lg:col-span-5 relative order-1 lg:order-2 wlc-fade-up wlc-d3">
-            <div className="wlc-image-wrap relative overflow-hidden lg:-mr-12 xl:-mr-12 lg:ml-6">
-              <img
-                src={img}
-                alt="World Leaders Consortium"
-                className="wlc-image w-full h-[280px] sm:h-[480px] md:h-[560px] lg:h-[450px] object-contain"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 pointer-events-none"
-                style={{ background: "linear-gradient(200deg, rgba(10,14,40,0.15) 0%, transparent 35%, rgba(10,14,40,0.30) 100%)" }}
-              />
 
-              {/* caption strip */}
-              <div className="absolute top-5 left-5 sm:top-7 sm:left-7 z-10 flex items-center gap-2 wlc-sans text-white">
-                <span className="text-[9px] sm:text-[10px] tracking-[0.35em] uppercase font-light">
-                  A Global Initiative
-                </span>
+          {/* ── Right: Premium Leadership Gallery ── */}
+          <div className="lg:col-span-5 relative order-1 lg:order-2 wlc-fade-up wlc-d3 lg:ml-5">
+            <div className="relative space-y-5 lg:space-y-6">
+              {/* Image 01 */}
+              <div className="group relative bg-white p-2 sm:p-3 shadow-[0_15px_45px_rgba(10,14,40,0.09)] border border-[#0a0e28]/5">
+                <div className="overflow-hidden bg-[#f1f3f9]">
+                  <img
+                    src={img}
+                    alt="World Leaders Consortium at Global Summit"
+                    className="wlc-image w-full h-auto max-h-[290px] object-contain"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                  <div>
+                    <p className="wlc-sans text-[9px] tracking-[0.25em] uppercase text-[#4b67e8] mb-1">
+                      Global Leadership
+                    </p>
+                    <p className="wlc-sans text-[11px] sm:text-xs text-[#0a0e28] font-medium">
+                      World Leaders Consortium Summit
+                    </p>
+                  </div>
+
+                  <span className="wlc-headline text-2xl text-[#4b67e8]/60">
+                    01
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* Seal / stamp badge, overlapping bottom-left of the image */}
-            
+              {/* Image 02 */}
+              <div className="group relative bg-white p-2 sm:p-3 shadow-[0_15px_45px_rgba(10,14,40,0.09)] border border-[#0a0e28]/5">
+                <div className="overflow-hidden bg-[#f1f3f9]">
+                  <img
+                    src={secondImg}
+                    alt="WLC President meeting international leaders"
+                    className="wlc-image w-full h-auto max-h-[290px] object-contain"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1">
+                  <div>
+                    <p className="wlc-sans text-[9px] tracking-[0.25em] uppercase text-[#4b67e8] mb-1">
+                      International Engagement
+                    </p>
+                    <p className="wlc-sans text-[11px] sm:text-xs text-[#0a0e28] font-medium">
+                      Meeting with Global Leaders
+                    </p>
+                  </div>
+
+                  <span className="wlc-headline text-2xl text-[#4b67e8]/60">
+                    02
+                  </span>
+                </div>
+              </div>
+
+              {/* Decorative accent */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 border-t border-r border-[#4b67e8]/30 pointer-events-none" />
+            </div>
           </div>
         </div>
       </div>
